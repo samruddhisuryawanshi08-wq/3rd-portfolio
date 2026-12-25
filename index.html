@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prof. Siddharth Kulkarni | AI &amp; Data Science — DYPCOEI, Pune</title>
+  <meta name="description" content="Faculty portfolio of Prof. Siddharth Kulkarni, Assistant Professor, Department of Artificial Intelligence &amp; Data Science, Dr. D. Y. Patil College of Engineering and Innovation (DYPCOEI), Pune." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hero: '#0B1120',
+            'hero-card': '#111A2E',
+            'hero-border': '#1E2D4A',
+            surface: '#F1F5F9',
+            'surface-hover': '#E8EFF7',
+            electric: '#2563EB',
+            'electric-dark': '#1D4ED8',
+            cyanaccent: '#06B6D4',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          boxShadow: {
+            'card-soft': '0 10px 30px -12px rgba(11, 17, 32, 0.08), 0 4px 10px -4px rgba(11, 17, 32, 0.04)',
+            'card-hover': '0 22px 45px -16px rgba(37, 99, 235, 0.18), 0 8px 18px -6px rgba(11, 17, 32, 0.08)',
+            'glow-blue': '0 0 0 1px rgba(37, 99, 235, 0.35), 0 18px 40px -15px rgba(37, 99, 235, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      overflow-x: hidden;
+    }
+
+    /* Architectural subtle grid for hero */
+    .hero-grid-bg {
+      background-color: #0B1120;
+      background-image:
+        radial-gradient(60% 45% at 18% 8%, rgba(37, 99, 235, 0.22), transparent 65%),
+        radial-gradient(50% 40% at 88% 18%, rgba(6, 182, 212, 0.16), transparent 65%),
+        radial-gradient(45% 35% at 52% 95%, rgba(37, 99, 235, 0.14), transparent 70%),
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Glassy bento card inside dark hero */
+    .bento-dark {
+      background: linear-gradient(145deg, rgba(19, 30, 52, 0.86), rgba(13, 21, 38, 0.92));
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .bento-dark:hover {
+      border-color: rgba(6, 182, 212, 0.42);
+      box-shadow: 0 20px 45px -20px rgba(6, 182, 212, 0.22);
+    }
+
+    /* Interactive course card accent bar */
+    .course-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .course-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563EB, #06B6D4);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(37, 99, 235, 0.35);
+      background-color: #FFFFFF;
+    }
+
+    .course-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Subtle scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .animate-ping, .animate-pulse {
+        animation: none !important;
+      }
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(16px) scale(0.98);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Custom subtle scrollbar */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Focus tag active state */
+    .focus-pill.active {
+      background: linear-gradient(135deg, #2563EB, #06B6D4);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -8px rgba(6, 182, 212, 0.55);
+    }
+
+    /* Active nav link */
+    .nav-link.active {
+      color: #22D3EE;
+    }
+    .nav-link.scrolled.active {
+      color: #2563EB;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-electric/20 selection:text-electric">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-hero/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Top-Left College Logo Slot -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="h-10 min-w-[44px] px-2.5 rounded-lg bg-white/95 flex items-center justify-center shadow-sm ring-1 ring-white/20 overflow-hidden transition-transform group-hover:scale-[1.03]">
+          <img
+            src="dypcoei-logo.png"
+            alt="DYPCOEI Logo"
+            class="h-7 w-auto object-contain"
+            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          />
+          <span class="hidden font-mono font-bold text-xs tracking-wider text-hero flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-electric inline-block"></span>
+            DYPCOEI
+          </span>
+        </div>
+        <div class="leading-tight hidden sm:block">
+          <p id="navName" class="text-sm font-semibold text-white tracking-tight transition-colors">Prof. Siddharth Kulkarni</p>
+          <p id="navSub" class="text-[11px] font-mono text-slate-400 transition-colors">AI &amp; DS · DYPCOEI, Pune</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#top" class="nav-link hover:text-white transition-colors">Overview</a>
+        <a href="#courses" class="nav-link hover:text-white transition-colors">Courses &amp; Labs</a>
+        <a href="#grants" class="nav-link hover:text-white transition-colors">Grants &amp; Lab</a>
+        <a href="#publications" class="nav-link hover:text-white transition-colors">Publications</a>
+        <a href="#mentorship" class="nav-link hover:text-white transition-colors">Mentorship</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="openContactModal()"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-electric text-white hover:bg-electric-dark shadow-lg shadow-electric/25 transition-all hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-cyanaccent"
+        >
+          <span>Connect</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden p-2 rounded-lg text-slate-200 hover:bg-white/10 transition-colors"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="md:hidden hidden bg-hero border-t border-white/10 px-4 py-4 space-y-1">
+      <a href="#top" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">Overview</a>
+      <a href="#courses" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">Courses &amp; Labs</a>
+      <a href="#grants" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">Grants &amp; Lab</a>
+      <a href="#publications" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">Publications</a>
+      <a href="#mentorship" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10">Mentorship</a>
+      <button type="button" onclick="openContactModal(); toggleMobileMenu(false);" class="w-full mt-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-electric text-white">Connect &amp; Office Hours</button>
+    </div>
+  </header>
+
+  <!-- ==================== HERO: BENTO GRID (#0B1120) ==================== -->
+  <section id="top" class="hero-grid-bg text-white pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pb-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Asymmetric 12-Col Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5 auto-rows-min">
+
+        <!-- CARD 1: Identity & Mission (Span 7) -->
+        <div class="bento-dark md:col-span-12 lg:col-span-7 rounded-2xl p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
+          <div>
+            <!-- Institution pill -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric/15 border border-electric/35 text-cyan-300 text-xs font-mono mb-5">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyanaccent opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-cyanaccent"></span>
+              </span>
+              <span>Dr. D. Y. Patil College of Engineering &amp; Innovation · Pune</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-white leading-[1.1]">
+              Prof. Siddharth <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-cyanaccent bg-clip-text text-transparent">Kulkarni</span>
+            </h1>
+            <p class="mt-3 text-base sm:text-lg font-medium text-slate-300 leading-relaxed">
+              Assistant Professor, Department of Artificial Intelligence &amp; Data Science
+            </p>
+            <p class="mt-4 text-sm sm:text-[15px] text-slate-400 max-w-2xl leading-relaxed">
+              Educator and applied AI researcher advancing low-latency <span class="text-slate-200 font-medium">Edge Intelligence</span>, <span class="text-slate-200 font-medium">Computer Vision</span>, and <span class="text-slate-200 font-medium">Generative AI</span> systems — bridging AICTE-funded research labs with national hackathon mentorship at Varale, Talegaon.
+            </p>
+          </div>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#courses" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-electric hover:bg-electric-dark text-white text-sm font-semibold shadow-lg shadow-electric/30 transition-all hover:-translate-y-0.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              Explore Syllabus &amp; Labs
+            </a>
+            <a href="#grants" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-100 border border-white/15 text-sm font-medium transition-all">
+              <span>Funded Grants</span>
+              <svg class="w-4 h-4 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <span class="hidden sm:inline-flex items-center gap-1.5 ml-auto text-[11px] font-mono text-slate-400">
+              <span class="text-cyan-400">&gt;_</span>
+              research_id: DYP-AIDS-042
+            </span>
+          </div>
+        </div>
+
+        <!-- CARD 2: Professor Portrait Card (Span 5, Row Span 2 on lg) -->
+        <div class="bento-dark md:col-span-6 lg:col-span-5 lg:row-span-2 rounded-2xl overflow-hidden relative min-h-[360px] sm:min-h-[420px] lg:min-h-full group">
+          <img
+            src="https://images.unsplash.com/photo-1778692258270-bc0e80e975c0?auto=format&fit=crop&w=900&q=80"
+            alt="Portrait of Prof. Siddharth Kulkarni"
+            class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+            onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 720%22%3E%3Crect fill=%22%23111A2E%22 width=%22600%22 height=%22720%22/%3E%3Ctext x=%2250%25%22 y=%2248%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338BDF8%22 font-family=%22monospace%22 font-size=%2248%22 font-weight=%22bold%22%3ESK%3C/text%3E%3C/svg%3E';"
+          />
+          <!-- Gradient Scrim -->
+          <div class="absolute inset-0 bg-gradient-to-t from-hero via-hero/30 to-transparent"></div>
+
+          <!-- Top-right floating badge -->
+          <div class="absolute top-4 right-4 px-3 py-1.5 rounded-lg bg-hero/75 backdrop-blur-md border border-white/15 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="font-mono text-[11px] text-slate-200 tracking-wide">FACULTY · AI &amp; DS</span>
+          </div>
+
+          <!-- Bottom overlay info -->
+          <div class="absolute bottom-0 inset-x-0 p-5 sm:p-6">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-electric/80 backdrop-blur text-[11px] font-mono text-white mb-2">
+              VIT Vellore · COEP Tech
+            </div>
+            <p class="text-white font-semibold text-base sm:text-lg leading-snug">Siddharth Kulkarni</p>
+            <p class="text-slate-300 text-xs sm:text-sm mt-0.5">Ph.D. Scholar &amp; Lab Coordinator, 3rd Floor AI &amp; DS Lab</p>
+          </div>
+        </div>
+
+        <!-- CARD 3: Research Focus Tags (Span 4) -->
+        <div class="bento-dark md:col-span-6 lg:col-span-4 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xs font-mono uppercase tracking-[0.14em] text-cyan-300 flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+                Research Focus
+              </h2>
+              <span class="text-[10px] font-mono text-slate-400">Interactive</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="tablist" aria-label="Research focus areas">
+              <button type="button" data-focus="edge" class="focus-pill active px-3.5 py-1.5 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-200 transition-all hover:border-cyanaccent/60">
+                Edge AI
+              </button>
+              <button type="button" data-focus="vision" class="focus-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-200 transition-all hover:border-cyanaccent/60">
+                Computer Vision
+              </button>
+              <button type="button" data-focus="genai" class="focus-pill px-3.5 py-1.5 rounded-full text-xs font-semibold border border-white/15 bg-white/5 text-slate-200 transition-all hover:border-cyanaccent/60">
+                Generative AI
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-4 border-t border-white/10">
+            <p id="focusDescription" class="text-xs sm:text-[13px] text-slate-300 leading-relaxed transition-opacity duration-200">
+              Model quantization, TensorRT &amp; ONNX deployment on Jetson Orin/Raspberry Pi edge nodes for sub-50ms real-time inference.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 4: Academic Credentials (Span 3) -->
+        <div class="bento-dark md:col-span-12 lg:col-span-3 rounded-2xl p-6 flex flex-col justify-between">
+          <h2 class="text-xs font-mono uppercase tracking-[0.14em] text-blue-300 flex items-center gap-2 mb-4">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Credentials
+          </h2>
+
+          <ul class="space-y-3 text-xs">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-cyanaccent shrink-0 shadow-[0_0_8px_rgba(6,182,212,0.8)]"></span>
+              <div>
+                <p class="font-semibold text-white">Ph.D. <span class="text-cyan-300 font-mono font-normal">(Pursuing)</span></p>
+                <p class="text-slate-400">COEP Technological University</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-electric shrink-0"></span>
+              <div>
+                <p class="font-semibold text-white">M.Tech in Data Science</p>
+                <p class="text-slate-400">VIT Vellore</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1 w-2 h-2 rounded-full bg-slate-500 shrink-0"></span>
+              <div>
+                <p class="font-semibold text-white">B.E. Information Technology</p>
+                <p class="text-slate-400">Undergraduate Degree</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- CARD 5: Key Stats Strip (Span 7) -->
+        <div class="bento-dark md:col-span-12 lg:col-span-7 rounded-2xl p-6 sm:p-7 grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-4 items-center">
+          <div class="sm:border-r sm:border-white/10 sm:pr-4">
+            <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-mono" data-count="8" data-suffix="+">8+</p>
+            <p class="mt-1 text-xs text-slate-400 leading-snug">Years<br class="hidden sm:inline" /> Experience</p>
+          </div>
+          <div class="sm:border-r sm:border-white/10 sm:pr-4">
+            <p class="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent tracking-tight font-mono" data-count="18" data-suffix="+">18+</p>
+            <p class="mt-1 text-xs text-slate-400 leading-snug">Scopus / IEEE<br class="hidden sm:inline" /> Papers</p>
+          </div>
+          <div class="sm:border-r sm:border-white/10 sm:pr-4">
+            <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight font-mono" data-count="2" data-suffix="">2</p>
+            <p class="mt-1 text-xs text-slate-400 leading-snug">Funded AICTE<br class="hidden sm:inline" /> Grants</p>
+          </div>
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent tracking-tight font-mono" data-count="12" data-suffix="+">12+</p>
+            <p class="mt-1 text-xs text-slate-400 leading-snug">Hackathon Teams<br class="hidden sm:inline" /> Mentored</p>
+          </div>
+        </div>
+
+        <!-- CARD 6: Quick Contact Card (Span 5) -->
+        <div class="bento-dark md:col-span-12 lg:col-span-5 rounded-2xl p-6 flex flex-col justify-between bg-gradient-to-br from-electric/20 via-hero-card to-cyanaccent/10">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-[0.14em] text-cyan-300 mb-1">Quick Contact</p>
+              <a href="mailto:siddharth.kulkarni@dypcoei.edu.in" class="text-sm sm:text-[15px] font-semibold text-white hover:text-cyan-300 transition-colors break-all">
+                siddharth.kulkarni@dypcoei.edu.in
+              </a>
+            </div>
+            <button
+              type="button"
+              onclick="copyText('siddharth.kulkarni@dypcoei.edu.in', 'Email address copied!')"
+              aria-label="Copy email address"
+              class="shrink-0 p-2 rounded-lg bg-white/10 hover:bg-electric text-slate-200 hover:text-white border border-white/10 transition-all"
+              title="Copy email"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+
+          <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              AI &amp; DS Lab, 3rd Floor · Varale, Talegaon
+            </span>
+            <button type="button" onclick="openContactModal()" class="text-cyan-300 hover:text-white font-mono text-[11px] font-medium underline underline-offset-4 transition-colors">
+              Office Hours →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Smooth Visual Curve Transition into Light Section -->
+    <div class="absolute bottom-0 inset-x-0 overflow-hidden leading-none pointer-events-none">
+      <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+        <path d="M0 48V24C240 0 480 0 720 18C960 36 1200 36 1440 16V48H0Z" fill="#FFFFFF" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== COURSES & LABS SECTION ==================== -->
+  <section id="courses" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-electric mb-2">
+            <span class="w-6 h-[2px] bg-gradient-to-r from-electric to-cyanaccent"></span>
+            Teaching &amp; Curriculum
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-hero tracking-tight">
+            Courses &amp; Interactive Labs
+          </h2>
+          <p class="mt-3 text-slate-600 max-w-2xl text-sm sm:text-base">
+            Industry-aligned undergraduate &amp; postgraduate coursework blending mathematical rigor with GPU-accelerated practical labs. Click any card to inspect the full syllabus breakdown.
+          </p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="inline-flex p-1 rounded-xl bg-surface border border-slate-200 self-start md:self-auto" role="group" aria-label="Filter courses">
+          <button type="button" data-course-filter="all" class="course-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-hero shadow-sm transition-all">All Courses</button>
+          <button type="button" data-course-filter="ai" class="course-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-hero transition-all">AI &amp; Data</button>
+          <button type="button" data-course-filter="systems" class="course-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-hero transition-all">Core Systems</button>
+        </div>
+      </div>
+
+      <!-- Course Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
+
+        <!-- Course 1: Deep Learning -->
+        <article data-category="ai" class="course-card reveal bg-surface rounded-2xl border border-slate-200/80 p-7 flex flex-col justify-between shadow-card-soft hover:shadow-card-hover cursor-pointer group" onclick="openSyllabus('dl')">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-electric to-cyanaccent text-white flex items-center justify-center shadow-md shadow-electric/20 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a4 4 0 0 0 8 0v-2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/></svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 font-mono text-[11px] font-semibold text-electric">AI-401 · 4 Cr</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-hero group-hover:text-electric transition-colors">Deep Learning</h3>
+            <p class="text-xs font-mono text-slate-500 mt-1">B.E. Sem VII · Theory + GPU Lab</p>
+            <p class="mt-3.5 text-sm text-slate-600 leading-relaxed">
+              From backpropagation and CNN architectures to Vision Transformers, diffusion models, and quantized edge deployment using PyTorch.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">PyTorch</span>
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">Transformers</span>
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">CUDA</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200/90 flex items-center justify-between">
+            <span class="text-xs text-slate-500 font-medium">5 Units · 10 Lab Practicals</span>
+            <button type="button" onclick="event.stopPropagation(); openSyllabus('dl')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-electric group-hover:translate-x-0.5 transition-transform">
+              Preview Syllabus
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Course 2: Data Structures & Algorithms -->
+        <article data-category="systems" class="course-card reveal bg-surface rounded-2xl border border-slate-200/80 p-7 flex flex-col justify-between shadow-card-soft hover:shadow-card-hover cursor-pointer group" onclick="openSyllabus('dsa')">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-hero to-slate-700 text-cyan-300 flex items-center justify-center shadow-md shadow-hero/20 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v9a3 3 0 0 0 3 3h6"/><path d="M9 6h6"/></svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 font-mono text-[11px] font-semibold text-hero">AI-202 · 4 Cr</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-hero group-hover:text-electric transition-colors">Data Structures &amp; Algorithms</h3>
+            <p class="text-xs font-mono text-slate-500 mt-1">B.E. Sem III · Core Foundation + Lab</p>
+            <p class="mt-3.5 text-sm text-slate-600 leading-relaxed">
+              Algorithmic complexity, balanced trees, graph traversals, greedy &amp; dynamic programming paradigms geared for product engineering and competitive coding.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">Graphs</span>
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">DP</span>
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">C++ / Python</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200/90 flex items-center justify-between">
+            <span class="text-xs text-slate-500 font-medium">6 Units · 12 Lab Practicals</span>
+            <button type="button" onclick="event.stopPropagation(); openSyllabus('dsa')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-electric group-hover:translate-x-0.5 transition-transform">
+              Preview Syllabus
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Course 3: Cloud & Big Data -->
+        <article data-category="ai" class="course-card reveal bg-surface rounded-2xl border border-slate-200/80 p-7 flex flex-col justify-between shadow-card-soft hover:shadow-card-hover cursor-pointer group" onclick="openSyllabus('cbd')">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyanaccent to-electric text-white flex items-center justify-center shadow-md shadow-cyanaccent/25 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 font-mono text-[11px] font-semibold text-cyan-700">AI-305 · 4 Cr</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-hero group-hover:text-electric transition-colors">Cloud &amp; Big Data</h3>
+            <p class="text-xs font-mono text-slate-500 mt-1">B.E. Sem VI · Distributed Systems Lab</p>
+            <p class="mt-3.5 text-sm text-slate-600 leading-relaxed">
+              Distributed storage, Apache Spark pipelines, containerized ML microservices, Kubernetes orchestration, and resilient AWS/GCP cloud architectures.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">Apache Spark</span>
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">Docker</span>
+              <span class="px-2.5 py-1 rounded-md bg-white text-[11px] font-mono text-slate-600 border border-slate-200/80">Kubernetes</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-200/90 flex items-center justify-between">
+            <span class="text-xs text-slate-500 font-medium">5 Units · 8 Cloud Labs</span>
+            <button type="button" onclick="event.stopPropagation(); openSyllabus('cbd')" class="inline-flex items-center gap-1.5 text-xs font-semibold text-electric group-hover:translate-x-0.5 transition-transform">
+              Preview Syllabus
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FUNDED PROJECTS & GRANTS ==================== -->
+  <section id="grants" class="py-16 sm:py-24 bg-slate-50/70 border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-12 reveal">
+        <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-electric mb-2">
+          <span class="w-6 h-[2px] bg-gradient-to-r from-electric to-cyanaccent"></span>
+          Research Infrastructure &amp; Funding
+        </span>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-hero tracking-tight">
+            Funded Projects &amp; Grants
+          </h2>
+          <div class="inline-flex items-center gap-3 px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-sm self-start md:self-auto">
+            <span class="w-2.5 h-2.5 rounded-full bg-electric"></span>
+            <span class="text-xs font-medium text-slate-600">Total Documented Funding:</span>
+            <span class="font-mono font-bold text-sm text-hero">₹11.7 Lakhs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+        <!-- Left: Lab Showcase Photo Card (Span 6) -->
+        <div class="lg:col-span-6 reveal bg-hero rounded-2xl overflow-hidden shadow-card-soft relative group flex flex-col justify-end min-h-[360px]">
+          <img
+            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+            alt="AI and Data Science Research Lab compute infrastructure at DYPCOEI"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            onerror="this.classList.add('hidden')"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-hero via-hero/55 to-hero/15"></div>
+
+          <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-full bg-hero/75 backdrop-blur-md border border-white/15 text-[11px] font-mono text-cyan-300">
+              AI &amp; DS Research Lab · 3rd Floor
+            </span>
+            <span class="px-3 py-1 rounded-full bg-electric/90 text-[11px] font-mono text-white font-medium">
+              MODROBS Facility
+            </span>
+          </div>
+
+          <div class="relative z-10 p-6 sm:p-8 text-white">
+            <h3 class="text-2xl font-bold tracking-tight">High-Performance AI &amp; Edge Compute Cluster</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed max-w-lg">
+              Dedicated lab housing GPU training workstations, embedded NVIDIA Jetson edge testbeds, and high-speed networking enabling faculty research, capstone builds, and hackathon prototyping at DYPCOEI Varale.
+            </p>
+            <div class="mt-5 grid grid-cols-3 gap-3 pt-4 border-t border-white/15 font-mono">
+              <div>
+                <p class="text-sm sm:text-base font-bold text-cyan-300">Multi-GPU</p>
+                <p class="text-[11px] text-slate-400">Training Nodes</p>
+              </div>
+              <div>
+                <p class="text-sm sm:text-base font-bold text-white">Jetson Kit</p>
+                <p class="text-[11px] text-slate-400">Edge AI Testbed</p>
+              </div>
+              <div>
+                <p class="text-sm sm:text-base font-bold text-white">30+ Seats</p>
+                <p class="text-[11px] text-slate-400">Research Capacity</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Funded Grant Cards (Span 6) -->
+        <div class="lg:col-span-6 flex flex-col gap-5 justify-between">
+
+          <!-- Grant 1: AICTE MODROBS -->
+          <article class="reveal bg-surface rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-card-soft hover:shadow-card-hover hover:bg-white hover:border-emerald-300/60 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Completed
+                </span>
+                <span class="font-mono text-xs text-slate-500">AICTE · MODROBS</span>
+              </div>
+              <div class="text-right">
+                <span class="font-mono text-xl sm:text-2xl font-extrabold text-hero tracking-tight">₹8.5 Lakhs</span>
+              </div>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-bold text-hero leading-snug">
+              AICTE MODROBS — Modernization of Deep Learning &amp; Edge AI Lab
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Principal Coordinator for modernizing the 3rd-floor AI &amp; DS facility with GPU-enabled compute workstations, edge AI inference kits, and structured deep learning labware supporting undergraduate research and FDPs.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-mono">
+              <span>Role: Principal Coordinator</span>
+              <span class="text-electric font-medium">Outcome: Lab Commissioned</span>
+            </div>
+          </article>
+
+          <!-- Grant 2: SPPU ASPIRE -->
+          <article class="reveal bg-surface rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-card-soft hover:shadow-card-hover hover:bg-white hover:border-cyanaccent/60 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-200 text-xs font-semibold">
+                  <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyanaccent opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-600"></span>
+                  </span>
+                  Ongoing
+                </span>
+                <span class="font-mono text-xs text-slate-500">SPPU · ASPIRE</span>
+              </div>
+              <div class="text-right">
+                <span class="font-mono text-xl sm:text-2xl font-extrabold text-hero tracking-tight">₹3.2 Lakhs</span>
+              </div>
+            </div>
+
+            <h3 class="text-lg sm:text-xl font-bold text-hero leading-snug">
+              SPPU ASPIRE — Edge Vision Analytics for Smart Campus &amp; Precision Agri
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Research grant investigating lightweight transformer-based computer vision models optimized for low-power edge cameras, addressing crop health monitoring and real-time campus safety analytics in the Pune–Maval belt.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 font-mono">
+              <span>Role: Principal Investigator</span>
+              <span class="text-cyan-700 font-medium">Track: Computer Vision · Edge</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SELECTED PUBLICATIONS ==================== -->
+  <section id="publications" class="py-16 sm:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-electric mb-2">
+            <span class="w-6 h-[2px] bg-gradient-to-r from-electric to-cyanaccent"></span>
+            18+ Scopus &amp; IEEE Papers
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-hero tracking-tight">
+            Selected Research Highlights
+          </h2>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-surface border border-slate-200 self-start md:self-auto" role="group" aria-label="Filter publications">
+          <button type="button" data-pub-filter="all" class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-hero shadow-sm">All</button>
+          <button type="button" data-pub-filter="ieee" class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-hero">IEEE</button>
+          <button type="button" data-pub-filter="scopus" class="pub-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-hero">Scopus</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
+        <div data-venue="ieee" class="pub-item reveal bg-surface rounded-xl border border-slate-200/80 p-5 hover:bg-white hover:border-electric/40 hover:shadow-card-soft transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded bg-electric/10 text-electric font-mono text-[11px] font-semibold">IEEE Access / Conf.</span>
+            <span class="font-mono text-xs text-slate-500">Edge AI · 2025</span>
+          </div>
+          <h3 class="text-sm sm:text-[15px] font-bold text-hero leading-snug">INT8 Quantized Vision Transformers for Real-Time Anomaly Detection on Embedded Edge Nodes</h3>
+          <p class="mt-2 text-xs text-slate-600">S. Kulkarni, et al. — Latency reduction of 3.1× on Jetson-class hardware with minimal mAP drop.</p>
+        </div>
+
+        <div data-venue="scopus" class="pub-item reveal bg-surface rounded-xl border border-slate-200/80 p-5 hover:bg-white hover:border-cyanaccent/50 hover:shadow-card-soft transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 font-mono text-[11px] font-semibold">Scopus Indexed</span>
+            <span class="font-mono text-xs text-slate-500">Computer Vision · 2024</span>
+          </div>
+          <h3 class="text-sm sm:text-[15px] font-bold text-hero leading-snug">Attention-Guided Multi-Scale Segmentation for Early Crop Disease Classification</h3>
+          <p class="mt-2 text-xs text-slate-600">S. Kulkarni, et al. — Evaluated across field datasets from semi-arid regions of western Maharashtra.</p>
+        </div>
+
+        <div data-venue="ieee" class="pub-item reveal bg-surface rounded-xl border border-slate-200/80 p-5 hover:bg-white hover:border-electric/40 hover:shadow-card-soft transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded bg-electric/10 text-electric font-mono text-[11px] font-semibold">IEEE Conference</span>
+            <span class="font-mono text-xs text-slate-500">Generative AI · 2024</span>
+          </div>
+          <h3 class="text-sm sm:text-[15px] font-bold text-hero leading-snug">Domain-Adapted Retrieval-Augmented Generation for Engineering Curriculum Question Answering</h3>
+          <p class="mt-2 text-xs text-slate-600">S. Kulkarni, et al. — Grounded RAG evaluation reducing hallucination in academic technical tutoring.</p>
+        </div>
+
+        <div data-venue="scopus" class="pub-item reveal bg-surface rounded-xl border border-slate-200/80 p-5 hover:bg-white hover:border-cyanaccent/50 hover:shadow-card-soft transition-all">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 font-mono text-[11px] font-semibold">Scopus Indexed</span>
+            <span class="font-mono text-xs text-slate-500">Cloud &amp; Big Data · 2023</span>
+          </div>
+          <h3 class="text-sm sm:text-[15px] font-bold text-hero leading-snug">Elastic Container Orchestration for Streaming Telemetry Analytics in Smart Campuses</h3>
+          <p class="mt-2 text-xs text-slate-600">S. Kulkarni, et al. — Spark Streaming and Kubernetes autoscaling study under bursty IoT workloads.</p>
+        </div>
+      </div>
+
+      <p class="mt-5 text-xs text-slate-500 font-mono">
+        * Representative thematic highlights shown above from a portfolio of 18+ peer-reviewed Scopus/IEEE publications. Full citation list available on request via email.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== STUDENT MENTORSHIP ==================== -->
+  <section id="mentorship" class="py-16 sm:py-24 bg-slate-50/70 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] text-electric mb-2">
+            <span class="w-6 h-[2px] bg-gradient-to-r from-electric to-cyanaccent"></span>
+            12+ Hackathon Teams Mentored
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-hero tracking-tight">
+            Student Mentorship &amp; Innovation
+          </h2>
+          <p class="mt-3 text-slate-600 max-w-2xl text-sm sm:text-base">
+            Guiding interdisciplinary student squads from problem discovery to national-stage prototypes — spanning Smart India Hackathon finalists and B.Tech capstone systems.
+          </p>
+        </div>
+
+        <div class="inline-flex p-1 rounded-xl bg-white border border-slate-200 shadow-sm self-start md:self-auto" role="group" aria-label="Filter mentorship items">
+          <button type="button" data-mentor-filter="all" class="mentor-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-hero text-white transition-all">All</button>
+          <button type="button" data-mentor-filter="hackathon" class="mentor-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-hero transition-all">SIH Finalists</button>
+          <button type="button" data-mentor-filter="capstone" class="mentor-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-hero transition-all">Capstones</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- SIH Finalist 1 -->
+        <article data-mtype="hackathon" class="mentor-card reveal bg-surface rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-card-soft hover:bg-white hover:shadow-card-hover hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                SIH Grand Finalist
+              </span>
+              <span class="font-mono text-xs text-slate-500">Software Ed.</span>
+            </div>
+            <h3 class="text-lg font-bold text-hero leading-snug">Multilingual AI Legal &amp; Grievance Triage Assistant</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Mentored a 6-member undergraduate team building a RAG-backed voice assistant supporting Marathi, Hindi, and English citizen query routing with automated document summarization.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">LLM / RAG</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">IndicNLP</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">FastAPI</span>
+          </div>
+        </article>
+
+        <!-- SIH Finalist 2 -->
+        <article data-mtype="hackathon" class="mentor-card reveal bg-surface rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-card-soft hover:bg-white hover:shadow-card-hover hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg>
+                SIH Grand Finalist
+              </span>
+              <span class="font-mono text-xs text-slate-500">Hardware / Edge</span>
+            </div>
+            <h3 class="text-lg font-bold text-hero leading-snug">Edge Vision Road-Hazard &amp; Pothole Detection Unit</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Guided an AI &amp; DS squad deploying a quantized YOLO pipeline on dash-mounted edge devices with GPS heatmapping for municipal maintenance dashboards.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">Edge AI</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">OpenCV</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">Jetson Nano</span>
+          </div>
+        </article>
+
+        <!-- Capstone 1 -->
+        <article data-mtype="capstone" class="mentor-card reveal bg-surface rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-card-soft hover:bg-white hover:shadow-card-hover hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-electric/10 text-electric border border-electric/20 text-xs font-semibold">
+                B.Tech Capstone
+              </span>
+              <span class="font-mono text-xs text-slate-500">Healthcare AI</span>
+            </div>
+            <h3 class="text-lg font-bold text-hero leading-snug">Explainable Retinal Screening Pipeline</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Final-year capstone implementing Grad-CAM visual explanations atop ensemble CNN models for diabetic retinopathy grading, achieving clinician-interpretable triage outputs.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">PyTorch</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">XAI / Grad-CAM</span>
+          </div>
+        </article>
+
+        <!-- Capstone 2 -->
+        <article data-mtype="capstone" class="mentor-card reveal bg-surface rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-card-soft hover:bg-white hover:shadow-card-hover hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-electric/10 text-electric border border-electric/20 text-xs font-semibold">
+                B.Tech Capstone
+              </span>
+              <span class="font-mono text-xs text-slate-500">AgriTech · CV</span>
+            </div>
+            <h3 class="text-lg font-bold text-hero leading-snug">Drone Imagery Yield &amp; Stress Estimator</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Developed an orthomosaic segmentation workflow aligned with the SPPU ASPIRE theme to quantify vegetative health indices across rural farms around Talegaon.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">Vision</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">GeoPandas</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">Cloud</span>
+          </div>
+        </article>
+
+        <!-- Capstone 3 -->
+        <article data-mtype="capstone" class="mentor-card reveal bg-surface rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between shadow-card-soft hover:bg-white hover:shadow-card-hover hover:-translate-y-1 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-800 border border-cyan-200 text-xs font-semibold">
+                Best Project Track
+              </span>
+              <span class="font-mono text-xs text-slate-500">Cloud · MLOps</span>
+            </div>
+            <h3 class="text-lg font-bold text-hero leading-snug">Automated MLOps Drift &amp; Canary Deployment Engine</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              End-to-end observability suite monitoring feature drift, latency SLA violations, and automated rollback pipelines for containerized inference services on Kubernetes.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">Kubernetes</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">MLflow</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-600">Prometheus</span>
+          </div>
+        </article>
+
+        <!-- Mentorship CTA Card -->
+        <div data-mtype="all-always" class="reveal bg-gradient-to-br from-hero to-[#142038] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-card-soft border border-hero-border">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-cyanaccent/15 border border-cyanaccent/30 text-cyan-300 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 class="text-xl font-bold tracking-tight">Pitch Your Next Capstone or Hackathon Idea</h3>
+            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+              Open for B.Tech AI &amp; DS final-year research groups, SIH mentorship tracks, and industry-sponsored mini-projects.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button type="button" onclick="openContactModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-dark text-white text-xs font-semibold transition-all">
+              Schedule Lab Meeting
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-hero text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+
+        <!-- Brand Column -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="h-10 min-w-[44px] px-2.5 rounded-lg bg-white flex items-center justify-center overflow-hidden">
+              <img
+                src="dypcoei-logo.png"
+                alt="DYPCOEI Logo"
+                class="h-7 w-auto object-contain"
+                onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+              />
+              <span class="hidden font-mono font-bold text-xs tracking-wider text-hero flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-electric inline-block"></span>
+                DYPCOEI
+              </span>
+            </div>
+            <div>
+              <p class="text-white font-bold text-base leading-tight">Prof. Siddharth Kulkarni</p>
+              <p class="text-xs font-mono text-cyan-300">Assistant Professor · AI &amp; Data Science</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Dr. D. Y. Patil College of Engineering and Innovation (DYPCOEI), Pune — fostering applied research, modern computing labs, and student-led innovation.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h3 class="text-xs font-mono uppercase tracking-[0.14em] text-white mb-4">Navigation</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#top" class="text-slate-400 hover:text-cyan-300 transition-colors">Bento Overview</a></li>
+            <li><a href="#courses" class="text-slate-400 hover:text-cyan-300 transition-colors">Courses &amp; Syllabi</a></li>
+            <li><a href="#grants" class="text-slate-400 hover:text-cyan-300 transition-colors">Funded Grants &amp; Lab</a></li>
+            <li><a href="#publications" class="text-slate-400 hover:text-cyan-300 transition-colors">Publications</a></li>
+            <li><a href="#mentorship" class="text-slate-400 hover:text-cyan-300 transition-colors">Student Mentorship</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Campus Location -->
+        <div class="md:col-span-4">
+          <h3 class="text-xs font-mono uppercase tracking-[0.14em] text-white mb-4">Contact &amp; Campus</h3>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <a href="mailto:siddharth.kulkarni@dypcoei.edu.in" class="hover:text-white transition-colors break-all">siddharth.kulkarni@dypcoei.edu.in</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>AI &amp; DS Research Lab, 3rd Floor, DYPCOEI, Varale, Talegaon, Pune, Maharashtra</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Mon – Fri · 10:00 AM – 4:30 PM IST</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Attribution Bar -->
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; <span id="currentYear"></span> Prof. Siddharth Kulkarni · DYPCOEI, Pune</p>
+        <p class="font-mono text-slate-300 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyanaccent"></span>
+          Designed by DYPCOEI Incubation Center
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SYLLABUS PREVIEW MODAL ==================== -->
+  <div id="syllabusModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-hero/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this) closeSyllabus()">
+    <div class="modal-panel bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-slate-200">
+      <!-- Header -->
+      <div class="bg-hero text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="modalCode" class="px-2 py-0.5 rounded bg-electric/90 font-mono text-[11px] font-semibold text-white"></span>
+            <span id="modalMeta" class="font-mono text-[11px] text-cyan-300"></span>
+          </div>
+          <h3 id="modalTitle" class="text-xl font-bold tracking-tight"></h3>
+        </div>
+        <button type="button" onclick="closeSyllabus()" aria-label="Close syllabus modal" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6 text-sm text-slate-700">
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-[0.12em] text-electric font-semibold mb-2">Course Overview</h4>
+          <p id="modalSummary" class="leading-relaxed text-slate-600"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono uppercase tracking-[0.12em] text-electric font-semibold mb-3">Syllabus Units</h4>
+          <div id="modalUnits" class="space-y-2.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+          <div class="bg-surface rounded-xl p-4 border border-slate-200">
+            <h4 class="text-xs font-mono uppercase tracking-[0.12em] text-hero font-semibold mb-2">Key Lab Practicals</h4>
+            <ul id="modalLabs" class="space-y-1.5 text-xs text-slate-600 list-disc list-inside"></ul>
+          </div>
+          <div class="bg-surface rounded-xl p-4 border border-slate-200">
+            <h4 class="text-xs font-mono uppercase tracking-[0.12em] text-hero font-semibold mb-2">Recommended Texts</h4>
+            <ul id="modalBooks" class="space-y-1.5 text-xs text-slate-600 list-disc list-inside"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-6 py-4 bg-surface border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button id="copyCourseBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-600 hover:text-electric transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          Copy Course Code
+        </button>
+        <div class="flex items-center gap-2">
+          <a href="mailto:siddharth.kulkarni@dypcoei.edu.in?subject=Course%20Syllabus%20Inquiry" class="px-4 py-2 rounded-lg bg-electric hover:bg-electric-dark text-white text-xs font-semibold transition-colors">Request Lab Manual</a>
+          <button type="button" onclick="closeSyllabus()" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-semibold transition-colors">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONTACT / OFFICE HOURS MODAL ==================== -->
+  <div id="contactModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-hero/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" onclick="if(event.target===this) closeContactModal()">
+    <div class="modal-panel bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-hero text-white px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] text-cyan-300 uppercase tracking-widest">Faculty Consultation</p>
+          <h3 id="contactModalTitle" class="text-lg font-bold mt-1">Prof. Siddharth Kulkarni</h3>
+        </div>
+        <button type="button" onclick="closeContactModal()" aria-label="Close contact dialog" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-sm">
+        <div class="bg-surface rounded-xl p-4 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-mono text-slate-500 uppercase">Official Email</p>
+              <p class="font-semibold text-hero break-all">siddharth.kulkarni@dypcoei.edu.in</p>
+            </div>
+            <button type="button" onclick="copyText('siddharth.kulkarni@dypcoei.edu.in', 'Email copied to clipboard!')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-electric hover:bg-electric hover:text-white transition-colors">
+              Copy
+            </button>
+          </div>
+          <div class="pt-2.5 border-t border-slate-200">
+            <p class="text-[11px] font-mono text-slate-500 uppercase">Cabin &amp; Research Lab</p>
+            <p class="text-slate-700 mt-0.5">AI &amp; DS Research Lab, 3rd Floor, DYPCOEI, Varale, Talegaon, Pune</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-mono uppercase tracking-[0.12em] text-electric font-semibold">Student Office Hours</p>
+          <div class="flex justify-between text-xs py-1.5 border-b border-slate-100">
+            <span class="font-medium text-slate-700">Mon, Wed &amp; Fri</span>
+            <span class="font-mono text-slate-600">2:00 PM – 4:00 PM</span>
+          </div>
+          <div class="flex justify-between text-xs py-1.5 border-b border-slate-100">
+            <span class="font-medium text-slate-700">SIH / Capstone Clinics</span>
+            <span class="font-mono text-slate-600">Tue &amp; Thu · 3:30 PM</span>
+          </div>
+          <div class="flex justify-between text-xs py-1.5">
+            <span class="font-medium text-slate-700">Academic / Research Collab</span>
+            <span class="font-mono text-slate-600">By Email Appointment</span>
+          </div>
+        </div>
+
+        <div class="pt-2 flex gap-2.5">
+          <a href="mailto:siddharth.kulkarni@dypcoei.edu.in?subject=Research%20%2F%20Mentorship%20Inquiry" class="flex-1 text-center px-4 py-2.5 rounded-xl bg-electric hover:bg-electric-dark text-white text-xs font-semibold transition-colors">
+            Send Email
+          </a>
+          <button type="button" onclick="closeContactModal()" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-hero text-white px-4 py-2.5 rounded-xl shadow-xl border border-cyanaccent/40 flex items-center gap-2 text-xs font-medium">
+      <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastText">Copied!</span>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM JAVASCRIPT ==================== -->
+  <script>
+    // Dynamic copyright year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // -------- Research Focus Tag Switcher (Hero Bento) --------
+    const focusCopy = {
+      edge: 'Model quantization, TensorRT & ONNX deployment on Jetson Orin/Raspberry Pi edge nodes for sub-50ms real-time inference.',
+      vision: 'Lightweight Vision Transformers, object detection, and attention-guided segmentation for smart campus safety & precision agriculture.',
+      genai: 'Domain-adapted RAG architectures, multimodal LLM pipelines, and hallucination-mitigated assistants for engineering education.'
+    };
+
+    const focusDesc = document.getElementById('focusDescription');
+    document.querySelectorAll('.focus-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.focus-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        focusDesc.style.opacity = '0';
+        setTimeout(() => {
+          focusDesc.textContent = focusCopy[btn.dataset.focus];
+          focusDesc.style.opacity = '1';
+        }, 140);
+      });
+    });
+
+    // -------- Syllabus Data & Modal Logic --------
+    const syllabusData = {
+      dl: {
+        code: 'AI-401',
+        meta: 'Sem VII · 4 Credits · GPU Lab',
+        title: 'Deep Learning',
+        summary: 'A comprehensive course bridging neural network fundamentals with modern generative and vision architectures. Emphasis is placed on PyTorch implementation, mixed-precision GPU training, and efficient deployment at the edge.',
+        units: [
+          { num: '01', name: 'Foundations & Optimization', topics: 'Perceptrons, Backpropagation, Vanishing Gradients, AdamW, Batch/Layer Norm, Regularization.' },
+          { num: '02', name: 'Convolutional Neural Networks', topics: 'ResNet, DenseNet, Transfer Learning, Object Detection (YOLO family), Semantic Segmentation.' },
+          { num: '03', name: 'Sequence Models & Attention', topics: 'LSTM/GRU, Self-Attention Mechanism, Multi-Head Transformers, Positional Encoding.' },
+          { num: '04', name: 'Generative AI & Foundation Models', topics: 'VAEs, Diffusion Models, Vision Transformers (ViT), Fine-tuning with LoRA & PEFT.' },
+          { num: '05', name: 'Model Compression & Edge AI', topics: 'Pruning, Knowledge Distillation, INT8 Quantization, ONNX Runtime & TensorRT Deployment.' }
+        ],
+        labs: [
+          'Custom Autograd & MLP Classifier',
+          'Fine-tuning ResNet/YOLO on Custom Dataset',
+          'Transformer Attention Visualizer',
+          'ONNX INT8 Edge Inference Benchmark'
+        ],
+        books: [
+          'Deep Learning — Goodfellow, Bengio & Courville',
+          'Dive into Deep Learning — Zhang et al.',
+          'Deep Learning with PyTorch — Stevens et al.'
+        ]
+      },
+      dsa: {
+        code: 'AI-202',
+        meta: 'Sem III · 4 Credits · Core Lab',
+        title: 'Data Structures & Algorithms',
+        summary: 'Core algorithmic problem-solving foundation covering linear and non-linear data structures, asymptotic analysis, and design strategies essential for AI systems engineering and technical placements.',
+        units: [
+          { num: '01', name: 'Complexity & Linear Structures', topics: 'Big-O/Omega/Theta, Arrays, Linked Lists, Stacks, Queues & Applications.' },
+          { num: '02', name: 'Hashing & String Algorithms', topics: 'Hash Tables, Collision Resolution, Trie, KMP & Rabin-Karp Pattern Matching.' },
+          { num: '03', name: 'Trees & Priority Queues', topics: 'BST, AVL & Red-Black Trees, B-Trees, Segment Trees, Binary Heaps.' },
+          { num: '04', name: 'Graph Algorithms', topics: 'BFS, DFS, Topological Sort, Dijkstra, Bellman-Ford, Kruskal/Prim MST, Union-Find.' },
+          { num: '05', name: 'Greedy & Divide-and-Conquer', topics: 'Merge/Quick Sort, Activity Selection, Huffman Coding, Fractional Knapsack.' },
+          { num: '06', name: 'Dynamic Programming & Backtracking', topics: 'Memoization vs Tabulation, LCS, Knapsack, Matrix Chain, N-Queens & NP-Completeness.' }
+        ],
+        labs: [
+          'Expression Evaluator & LRU Cache',
+          'AVL Tree Balancing Visualizer',
+          'Shortest Path Routing Engine (Dijkstra)',
+          'DP Optimization Benchmarking Suite'
+        ],
+        books: [
+          'Introduction to Algorithms (CLRS)',
+          'Algorithm Design — Kleinberg & Tardos',
+          'Data Structures Using C++ / Python'
+        ]
+      },
+      cbd: {
+        code: 'AI-305',
+        meta: 'Sem VI · 4 Credits · Cloud Lab',
+        title: 'Cloud & Big Data',
+        summary: 'Hands-on architecture course covering distributed storage, high-throughput data processing engines, cloud-native orchestration, and scalable MLOps pipelines on modern public cloud platforms.',
+        units: [
+          { num: '01', name: 'Cloud Architecture & Virtualization', topics: 'IaaS/PaaS/SaaS, Hypervisors, VPC Networking, IAM Security, Serverless Computing.' },
+          { num: '02', name: 'Distributed Storage & Hadoop', topics: 'HDFS Internals, Replication, YARN Resource Management, MapReduce Design Patterns.' },
+          { num: '03', name: 'Apache Spark & Stream Processing', topics: 'RDDs, DataFrames, Spark SQL, Kafka Ingestion, Real-time Structured Streaming.' },
+          { num: '04', name: 'Containers & Kubernetes', topics: 'Dockerfiles, Multi-stage Builds, Pods, Deployments, Services, HPA Autoscaling.' },
+          { num: '05', name: 'NoSQL & Production MLOps', topics: 'MongoDB/Cassandra Data Modeling, CI/CD Pipelines, Feature Stores, Monitoring & Drift.' }
+        ],
+        labs: [
+          'PySpark ETL Pipeline on Log Streams',
+          'Kafka Real-Time Telemetry Consumer',
+          'Dockerized ML API Microservice',
+          'Kubernetes Autoscaling & Rollout Lab'
+        ],
+        books: [
+          'Designing Data-Intensive Applications — Kleppmann',
+          'Spark: The Definitive Guide — Chambers & Zaharia',
+          'Kubernetes Up & Running — Burns et al.'
+        ]
+      }
+    };
+
+    const syllabusModal = document.getElementById('syllabusModal');
+    let lastFocusedEl = null;
+
+    function openSyllabus(key) {
+      const data = syllabusData[key];
+      if (!data) return;
+      lastFocusedEl = document.activeElement;
+
+      document.getElementById('modalCode').textContent = data.code;
+      document.getElementById('modalMeta').textContent = data.meta;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalSummary').textContent = data.summary;
+
+      document.getElementById('modalUnits').innerHTML = data.units.map(u => `
+        <div class="flex gap-3 p-3 rounded-xl bg-surface border border-slate-200/80 hover:border-electric/30 transition-colors">
+          <span class="font-mono text-xs font-bold text-electric bg-white border border-slate-200 rounded-lg px-2 py-1 h-fit shrink-0">${u.num}</span>
+          <div>
+            <p class="font-semibold text-hero text-sm">${u.name}</p>
+            <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${u.topics}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('modalLabs').innerHTML = data.labs.map(l => `<li>${l}</li>`).join('');
+      document.getElementById('modalBooks').innerHTML = data.books.map(b => `<li>${b}</li>`).join('');
+
+      document.getElementById('copyCourseBtn').onclick = () => copyText(`${data.code} — ${data.title}`, `Copied: ${data.code}`);
+
+      syllabusModal.classList.add('open');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeSyllabus() {
+      syllabusModal.classList.remove('open');
+      document.body.classList.remove('overflow-hidden');
+      if (lastFocusedEl) lastFocusedEl.focus();
+    }
+
+    // -------- Contact Modal Logic --------
+    const contactModal = document.getElementById('contactModal');
+    function openContactModal() {
+      lastFocusedEl = document.activeElement;
+      contactModal.classList.add('open');
+      document.body.classList.add('overflow-hidden');
+    }
+    function closeContactModal() {
+      contactModal.classList.remove('open');
+      document.body.classList.remove('overflow-hidden');
+      if (lastFocusedEl) lastFocusedEl.focus();
+    }
+
+    // Escape key closes any open modal
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (syllabusModal.classList.contains('open')) closeSyllabus();
+        if (contactModal.classList.contains('open')) closeContactModal();
+      }
+    });
+
+    // -------- Copy & Toast --------
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyText(value, message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(value).then(() => showToast(message)).catch(() => fallbackCopy(value, message));
+      } else {
+        fallbackCopy(value, message);
+      }
+    }
+
+    function fallbackCopy(value, message) {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      showToast(message);
+    }
+
+    // -------- Interactive Filters --------
+    // Course Filter
+    document.querySelectorAll('.course-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.course-filter-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-hero', 'shadow-sm');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-white', 'text-hero', 'shadow-sm');
+        btn.classList.remove('text-slate-600');
+        const filter = btn.dataset.courseFilter;
+        document.querySelectorAll('.course-card').forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Publications Filter
+    document.querySelectorAll('.pub-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pub-filter-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-hero', 'shadow-sm');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-white', 'text-hero', 'shadow-sm');
+        btn.classList.remove('text-slate-600');
+        const filter = btn.dataset.pubFilter;
+        document.querySelectorAll('.pub-item').forEach(item => {
+          const match = filter === 'all' || item.dataset.venue === filter;
+          item.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Mentorship Filter
+    document.querySelectorAll('.mentor-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mentor-filter-btn').forEach(b => {
+          b.classList.remove('bg-hero', 'text-white');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-hero', 'text-white');
+        btn.classList.remove('text-slate-600');
+        const filter = btn.dataset.mentorFilter;
+        document.querySelectorAll('.mentor-card').forEach(card => {
+          const match = filter === 'all' || card.dataset.mtype === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // -------- Mobile Menu --------
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function toggleMobileMenu(force) {
+      const willOpen = typeof force === 'boolean' ? force : mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !willOpen);
+      menuIconOpen.classList.toggle('hidden', willOpen);
+      menuIconClose.classList.toggle('hidden', !willOpen);
+      mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+    }
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => toggleMobileMenu(false)));
+
+    // -------- Navbar Adaptive Theme on Scroll --------
+    const navbar = document.getElementById('navbar');
+    const navName = document.getElementById('navName');
+    const navSub = document.getElementById('navSub');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const heroSection = document.getElementById('top');
+
+    function updateNavbarStyle() {
+      const pastHero = window.scrollY > (heroSection.offsetHeight - 90);
+      if (pastHero) {
+        navbar.classList.remove('bg-hero/80', 'border-white/10');
+        navbar.classList.add('bg-white/95', 'border-slate-200', 'shadow-sm');
+        navName.classList.replace('text-white', 'text-hero');
+        navSub.classList.replace('text-slate-400', 'text-slate-500');
+        mobileMenuBtn.classList.replace('text-slate-200', 'text-hero');
+        mobileMenuBtn.classList.replace('hover:bg-white/10', 'hover:bg-slate-100');
+        navLinks.forEach(l => {
+          l.classList.add('scrolled');
+          l.classList.remove('text-slate-300', 'hover:text-white');
+          l.classList.add('text-slate-600', 'hover:text-electric');
+        });
+      } else {
+        navbar.classList.add('bg-hero/80', 'border-white/10');
+        navbar.classList.remove('bg-white/95', 'border-slate-200', 'shadow-sm');
+        navName.classList.replace('text-hero', 'text-white');
+        navSub.classList.replace('text-slate-500', 'text-slate-400');
+        mobileMenuBtn.classList.replace('text-hero', 'text-slate-200');
+        mobileMenuBtn.classList.replace('hover:bg-slate-100', 'hover:bg-white/10');
+        navLinks.forEach(l => {
+          l.classList.remove('scrolled');
+          l.classList.add('text-slate-300', 'hover:text-white');
+          l.classList.remove('text-slate-600', 'hover:text-electric');
+        });
+      }
+    }
+    window.addEventListener('scroll', updateNavbarStyle, { passive: true });
+    updateNavbarStyle();
+
+    // -------- Active Section Spy --------
+    const sections = ['top', 'courses', 'grants', 'publications', 'mentorship'];
+    const spyObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) spyObserver.observe(el);
+    });
+
+    // -------- Scroll Reveal Observer --------
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el, idx) => {
+      el.style.transitionDelay = `${(idx % 3) * 70}ms`;
+      revealObserver.observe(el);
+    });
+
+    // -------- Animated Hero Counter --------
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 900;
+        const start = performance.now();
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.round(eased * target);
+          el.textContent = `${val}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+  </script>
+</body>
+</html>
